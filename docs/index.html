@@ -1,249 +1,649 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio Gabriel Medeiros</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="img/favicon.ico" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+    <title>Portfólio | Gabriel Medeiros</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'main': '#F0F4FF',
+                        'secondary': '#FFFFFF',
+                        'primary': '#2563EB',
+                        'primary-hover': '#1D4ED8',
+                        'text-main': '#0F172A',
+                        'text-secondary': '#475569',
+                        'border-light': '#CBD5E1',
+                        'accent-soft': '#DBEAFE',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        i[title] {
+            position: relative;
+        }
+        i[title]:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0F172A;
+            color: #FFFFFF;
+            font-size: 11px;
+            border-radius: 6px;
+            padding: 3px 8px;
+            white-space: nowrap;
+            z-index: 50;
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
 </head>
 
-<body>
-    <header id="header" class="header">
-        <p class="ms-5 mt-3 mb-3 simbolo">&lt;gcom/&gt;</p>
-        <nav class="navbar navbar-expand-lg">
-            <div>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hamburguer"
-                    aria-controls="hamburguer" aria-expanded="false" aria-label="Toggle navigation">
+<body class="bg-main text-text-main font-sans antialiased overflow-x-hidden">
 
-                    ☰
+    <header
+        class="sticky top-0 w-full bg-secondary z-50 shadow-sm border-b border-border-light transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#inicio" class="text-2xl font-extrabold text-primary tracking-tight">&lt;gcom/&gt;</a>
+                </div>
 
-                </button>
-                <div class="collapse navbar-collapse me-auto" id="hamburguer">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item li2">
-                            <a href="#apresentacao" class="nav-link">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#formacao" class="nav-link">Formação</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#projetos" class="nav-link">Projetos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#certificados" class="nav-link">Certificados</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#contato" class="nav-link">Contato</a>
-                        </li>
-                    </ul>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#sobre"
+                        class="text-text-secondary hover:text-primary transition-colors duration-300 font-medium">Sobre</a>
+                    <a href="#habilidades"
+                        class="text-text-secondary hover:text-primary transition-colors duration-300 font-medium">Habilidades</a>
+                    <a href="#projetos"
+                        class="text-text-secondary hover:text-primary transition-colors duration-300 font-medium">Projetos</a>
+                    <a href="#contato"
+                        class="text-text-secondary hover:text-primary transition-colors duration-300 font-medium">Contato</a>
+                </nav>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-text-main hover:text-primary focus:outline-none transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
-        </nav>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-secondary border-t border-border-light shadow-md absolute w-full">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 text-center">
+                <a href="#sobre"
+                    class="block px-3 py-3 text-text-secondary hover:text-primary hover:bg-main rounded-md font-medium transition-colors">Sobre</a>
+                <a href="#habilidades"
+                    class="block px-3 py-3 text-text-secondary hover:text-primary hover:bg-main rounded-md font-medium transition-colors">Habilidades</a>
+                <a href="#projetos"
+                    class="block px-3 py-3 text-text-secondary hover:text-primary hover:bg-main rounded-md font-medium transition-colors">Projetos</a>
+                <a href="#contato"
+                    class="block px-3 py-3 text-text-secondary hover:text-primary hover:bg-main rounded-md font-medium transition-colors">Contato</a>
+            </div>
+        </div>
     </header>
-    <div class="containerR">
-        <section id="apresentacao" class="apresentacao mt-5" style="margin-bottom: 50px;">
-            <h1>
-                Olá! Eu sou Gabriel Calebe
-            </h1>
-            <img class="mt-5" src="img/20240506_140301.jpg">
-            <p class="mt-5 mb-5">
-                Sou um estudante de tecnologia entusiasmado pelo desenvolvimento de software, buscando me
-                especializar em projetos que abrangem inteligência artificial, desenvolvimento web e DevOps. Minha
-                paixão por estas áreas me motiva a explorar soluções inovadoras e eficientes, enquanto me preparo
-                para contribuir de forma significativa no campo da tecnologia. Estou comprometido em adquirir as
-                habilidades e conhecimentos necessários para enfrentar desafios complexos e transformar ideias em
-                realidade.
+
+    <section id="inicio" class="min-h-[90vh] flex items-center justify-center pt-10 pb-20 bg-main reveal">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="text-xl md:text-2xl text-primary font-medium mb-3">Olá, eu sou</p>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-text-main mb-6 tracking-tight">Gabriel Medeiros</h1>
+            <h2 class="text-2xl md:text-3xl text-text-secondary font-semibold mb-8">Desenvolvedor Full Stack</h2>
+            <p class="text-lg md:text-xl text-text-secondary mb-12 max-w-2xl mx-auto leading-relaxed">
+                Estudante de Desenvolvimento de Software Multiplataforma na Fatec SJC, apaixonado pela lógica por trás
+                do funcionamento das coisas e por criar soluções robustas.
             </p>
-            <a href="curriculo-gabriel-2024.pdf" download="curriculo-gabriel-2024.pdf" class="download-button">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
-                    viewBox="0 0 24 24">
-                    <path fill-rule="evenodd"
-                        d="M13 11.15V4a1 1 0 1 0-2 0v7.15L8.78 8.374a1 1 0 1 0-1.56 1.25l4 5a1 1 0 0 0 1.56 0l4-5a1 1 0 1 0-1.56-1.25L13 11.15Z"
-                        clip-rule="evenodd" />
-                    <path fill-rule="evenodd"
-                        d="M9.657 15.874 7.358 13H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2.358l-2.3 2.874a3 3 0 0 1-4.685 0ZM17 16a1 1 0 1 0 0 2h.01a1 1 0 1 0 0-2H17Z"
-                        clip-rule="evenodd" />
-                </svg>
-                Currículo
-            </a>
-        </section>
-        <section id="formacao" class="formacao" style="margin-bottom: 50px;">
-            <hr class="m-5">
-            <h1>
-                FORMAÇÃO
-            </h1>
-            <h3>
-                Faculdade:
-            </h3>
-            <p>
-                Cursando Desenvolvimento de Software Multiplataforma - FATEC-SJC (2024-2027)
-            </p>
-            <hr class="m-5">
-            <h1>
-                HABILIDADES
-            </h1>
-            <p>
-                Hard Skills:
-            </p>
-            <ul>
-                <li><img src="https://skillicons.dev/icons?i=html" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=css" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=python" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=mysql" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=flask" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=git" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=bootstrap" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=figma" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=tailwind" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=aws" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=docker" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=javascript" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=typescript" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=react" alt=""></li>
-                <li><img src="https://skillicons.dev/icons?i=nodejs" alt=""></li>
-            </ul>
-            <p>
-                Soft Skills:
-            </p>
-            <p>
-                Sou comunicativo, trabalho bem em equipe, sou bom em resolver problemas, sou bem adaptável e muito
-                curioso.
-            </p>
-        </section>
-        <section id="projetos" class="projetos mt-5" style="margin-bottom: 30px;">
-            <hr class="m-5">
-            <h1>PROJETOS</h1>
-            <div class="projetos-box mt-5">
-                <img src="img/Logo API.png" alt="">
-                <h4>Projeto Acadêmico | Desempenho de Vereadores</h4>
-                <p>O desafio proposto é criar uma plataforma web que disponibilize informações sobre o desempenho dos
-                    vereadores da cidade durante o atual mandato. As informações estão disponibilizadas em
-                    https://camarasempapel.camarasjc.sp.gov.br/ O objetivo é oferecer aos eleitores dados claros e
-                    acessíveis que ajudem a tomar decisões informadas nas eleições municipais que se aproximam</p>
-                <a href="projeto.html"><button type="button">Saiba Mais</button></a>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projetos"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-primary text-secondary font-bold rounded-xl shadow-md hover:bg-primary-hover transition-all duration-300">
+                    Ver Projetos
+                </a>
+                <a href="Gabriel_Medeiros_Curriculo_2026.pdf"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-transparent border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-secondary transition-all duration-300">
+                    Baixar CV
+                </a>
             </div>
-            <div class="projetos-box mt-5">
-                <img src="img/helpnei_logo (1).jpg" alt="">
-                <h4>Projeto Acadêmico | Dashboard de Indicadores</h4>
-                <p>O objetivo do projeto é desenvolver um Dashboard de Indicadores para monitorar e visualizar o impacto
-                    da plataforma ao longo do tempo. O painel apresentará métricas essenciais, como: número de lojas
-                    criadas, quantidade de usuários impactados e a distribuição geográfica das cidades atendidas. Com
-                    esses dados estruturados, será possível acompanhar o crescimento da iniciativa e fornecer
-                    informações valiosas para patrocinadores e stakeholders, garantindo maior transparência e
-                    embasamento estratégico para futuras decisões.</p>
-                <a href="projeto2.html"><button type="button">Saiba Mais</button></a>
-            </div>
-            <hr class="m-5">
-        </section>
-        <section class="certificados">
-            <hr class="m-5">
-            <h1 class="row justify-content-center text-allign-center  mt-5 titulo-certificacoes">MEUS CERTIFICADOS</h1>
-            <div class="certificados">
-                <div class="row justify-content-center py-5 gap-4">
-                    <div class="col-md-5">
-                        <div class="cardd" id="certificados"> <img src="img/certificados/DEVWEB.png"
-                                class="card-img-top img-fluid">
-                            <div class="card-body row align-items-center">
-                                <h6 class="card-title">Certificação | Desenvolvimento Web - Front End | Senac</h4>
-                            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-16 bg-secondary border-y border-border-light reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-text-main text-center mb-16 tracking-tight">Sobre Mim
+            </h2>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <img src="https://github.com/gbmedeiros00.png" alt="Foto de Perfil"
+                        class="w-64 h-64 object-cover rounded-full border-4 border-accent-soft shadow-xl shadow-border-light/50">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <p class="text-lg text-text-secondary mb-8 leading-relaxed">
+                        Olá! Sou o Gabriel Calebe de Oliveira Medeiros. Sempre tive interesse pela área de tecnologia,
+                        inicialmente através dos jogos e robótica. Desde que ingressei na Fatec, tenho aprendido muito
+                        por meio das APIs, desenvolvendo minhas competências técnicas e habilidades interpessoais,
+                        atuando inclusive como Scrum Master e integrante do Dev Team em diversos projetos ágeis.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-main border border-border-light p-5 rounded-2xl">
+                            <h4 class="font-bold text-text-main mb-1">Localização</h4>
+                            <p class="text-text-secondary">São José dos Campos, SP</p>
                         </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="cardd" id="certificados"> <img src="img/certificados/HTML.png"
-                                class="card-img-top img-fluid">
-                            <div class="card-body row align-items-center">
-                                <h6 class="card-title">Certificação | HTML | Senac</h4>
-                            </div>
+                        <div class="bg-main border border-border-light p-5 rounded-2xl">
+                            <h4 class="font-bold text-text-main mb-1">Disponibilidade</h4>
+                            <p class="text-text-secondary">Integral / Estágio</p>
                         </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="cardd" id="certificados"> <img src="img/certificados/CSS.png"
-                                class="card-img-top img-fluid">
-                            <div class="card-body row align-items-center">
-                                <h6 class="card-title">Certificação | CSS | Senac</h4>
-                            </div>
+                        <div class="bg-main border border-border-light p-5 rounded-2xl">
+                            <h4 class="font-bold text-text-main mb-1">Experiência</h4>
+                            <p class="text-text-secondary">Projetos Acadêmicos Reais</p>
                         </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="cardd" id="certificados"> <img src="img/certificados/JS.png"
-                                class="card-img-top img-fluid">
-                            <div class="card-body row align-items-center">
-                                <h6 class="card-title">Certificação | JavaScript | Senac</h4>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="cardd" id="certificados"> <img src="img/certificados/BOOTSTRAP.png"
-                                class="card-img-top img-fluid">
-                            <div class="card-body row align-items-center">
-                                <h6 class="card-title">Certificação | Bootstrap | Senac</h4>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="cardd" id="certificados"> <img src="img/certificados/ESCOLADEINOVADORES.png"
-                                class="card-img-top img-fluid">
-                            <div class="card-body row align-items-center">
-                                <h6 class="card-title">Certificação | Escola de Inovadores</h4>
-                            </div>
+                        <div class="bg-main border border-border-light p-5 rounded-2xl">
+                            <h4 class="font-bold text-text-main mb-1">E-mail</h4>
+                            <p class="text-text-secondary">gbmedeiros00@gmail.com</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <hr class="m-5">
-        </section>
-        <section class="contato" style="margin-bottom: 50px;">
-            <hr class="m-5">
-            <h1>
-                CONTATO
-            </h1>
+        </div>
+    </section>
 
-            <div id="contato" class="contato-info">
-                <h3>
-                    Email:
-                </h3>
-                <p><a href="mailto:gbmedeiros00@gmail.com">
-                        gbmedeiros00@gmail.com
-                    </a></p>
+    <section id="habilidades" class="py-16 bg-main reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-text-main text-center mb-16 tracking-tight">Minhas
+                Habilidades</h2>
 
-                <h3>
-                    Telefone:
-                </h3>
-                <p>
-                    (12) 98174-4289
-                </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-secondary p-8 rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-shadow duration-300">
+                    <h3 class="text-xl font-extrabold text-text-main mb-8 text-center">Front-end</h3>
+                    <div class="flex flex-wrap gap-6 justify-center">
+                        <i class="devicon-html5-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="HTML5"></i>
+                        <i class="devicon-css3-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="CSS3"></i>
+                        <i class="devicon-javascript-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="JavaScript"></i>
+                        <i class="devicon-typescript-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="TypeScript"></i>
+                        <i class="devicon-react-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="React"></i>
+                        <i class="devicon-tailwindcss-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Tailwind CSS"></i>
+                        <i class="devicon-sass-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Sass"></i>
+                    </div>
+                </div>
 
-                <h3>
-                    Redes Sociais:
-                </h3>
-                <p>
-                    <a href="https://github.com/gbmedeiros00"><svg xmlns="http://www.w3.org/2000/svg" width="50"
-                            height="50" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16"
-                            style="margin-bottom:5px;color:#1E2A38;">
-                            <path
-                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
-                        </svg></a>
-                    <a href="https://www.linkedin.com/in/gabriel-medeiros-516ab3325/"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor"
-                            class="bi bi-linkedin" viewBox="0 0 16 16" style="margin-bottom:5px;color:#1E2A38;">
-                            <path
-                                d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
-                        </svg></a>
-                </p>
+                <div
+                    class="bg-secondary p-8 rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-shadow duration-300">
+                    <h3 class="text-xl font-extrabold text-text-main mb-8 text-center">Back-end</h3>
+                    <div class="flex flex-wrap gap-6 justify-center">
+                        <i class="devicon-nodejs-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Node.js"></i>
+                        <i class="devicon-python-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Python"></i>
+                        <i class="devicon-flask-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Flask"></i>
+                        <i class="devicon-java-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Java"></i>
+                        <i class="devicon-spring-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Spring Boot"></i>
+                        <i class="devicon-mysql-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="MySQL"></i>
+                        <i class="devicon-mongodb-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="MongoDB"></i>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-secondary p-8 rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-shadow duration-300">
+                    <h3 class="text-xl font-extrabold text-text-main mb-8 text-center">Ferramentas</h3>
+                    <div class="flex flex-wrap gap-6 justify-center items-center">
+                        <i class="devicon-git-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Git"></i>
+                        <i class="devicon-github-original colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="GitHub"></i>
+                        <i class="devicon-docker-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Docker"></i>
+                        <i class="devicon-amazonwebservices-plain-wordmark colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="AWS"></i>
+                        <i class="devicon-figma-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Figma"></i>
+                        <i class="devicon-jira-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Jira"></i>
+                        <i class="devicon-swagger-plain colored text-5xl transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                            title="Swagger"></i>
+                    </div>
+                </div>
             </div>
-        </section>
-    </div>
-    <footer class="footer">
-        <p>&copy; 2025 Gabriel Calebe. Todos os direitos reservados.</p>
+        </div>
+    </section>
+
+    <section id="projetos" class="py-16 bg-secondary border-y border-border-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-text-main text-center mb-16 tracking-tight reveal">
+                Projetos em Destaque</h2>
+
+            <div class="flex flex-col gap-14">
+
+                <div
+                    class="flex flex-col md:flex-row bg-secondary rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-all duration-300 p-6 gap-8 reveal overflow-hidden">
+                    <div class="w-full md:w-2/5 flex-shrink-0">
+                        <img src="./img/api-fatec-1.png" alt="Projeto 1"
+                            class="w-full aspect-video object-contain p-6 bg-main rounded-xl border border-border-light/50">
+                    </div>
+                    <div class="w-full md:w-3/5 flex flex-col justify-center">
+                        <h3 class="text-2xl font-extrabold text-text-main mb-3">Desempenho de Vereadores</h3>
+                        <div class="mb-5 space-y-3">
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Sobre o
+                                    Projeto</h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Plataforma web que disponibiliza informações sobre o desempenho dos vereadores da
+                                    cidade de SJC para oferecer aos eleitores dados claros nas eleições.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Minha Atuação
+                                </h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Desenvolvimento de interfaces, página de relatórios, implementação de integração
+                                    real com API oficial do governo e negociação para a sua obtenção.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">Figma</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">HTML/CSS</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">Python</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">MySQL</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <button onclick="openModal('proj1')"
+                                class="px-6 py-2.5 bg-primary text-secondary font-bold rounded-xl hover:bg-primary-hover transition-colors duration-300 shadow-sm">
+                                Ver Detalhes
+                            </button>
+                            <a href="https://github.com/Draco-Imperium/API_FATEC1" target="_blank"
+                                class="px-6 py-2.5 border-2 border-primary text-primary font-bold rounded-xl hover:bg-accent-soft transition-colors duration-300 text-center">
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row bg-secondary rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-all duration-300 p-6 gap-8 reveal overflow-hidden">
+                    <div class="w-full md:w-2/5 flex-shrink-0">
+                        <img src="./img/api-fatec-2.jpg" alt="Projeto 2"
+                            class="w-full aspect-video object-contain p-6 bg-main rounded-xl border border-border-light/50">
+                    </div>
+                    <div class="w-full md:w-3/5 flex flex-col justify-center">
+                        <h3 class="text-2xl font-extrabold text-text-main mb-3">Dashboard Helpnei</h3>
+                        <div class="mb-5 space-y-3">
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Sobre o
+                                    Projeto</h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Dashboard de Indicadores para monitorar o impacto da plataforma ao longo do tempo
+                                    para as empresas parceiras, focando em captação de usuários e acompanhamento de
+                                    métricas.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Minha Atuação
+                                </h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">Atuação
+                                    como Scrum Master e Desenvolvedor, liderando cerimônias ágeis, criando protótipos de
+                                    alta fidelidade e desenvolvendo componentes responsivos em React.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">React</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">TypeScript</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">Node.js</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <button onclick="openModal('proj2')"
+                                class="px-6 py-2.5 bg-primary text-secondary font-bold rounded-xl hover:bg-primary-hover transition-colors duration-300 shadow-sm">
+                                Ver Detalhes
+                            </button>
+                            <a href="https://github.com/GeneSys-fatec/API-2DSM" target="_blank"
+                                class="px-6 py-2.5 border-2 border-primary text-primary font-bold rounded-xl hover:bg-accent-soft transition-colors duration-300 text-center">
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row bg-secondary rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-all duration-300 p-6 gap-8 reveal overflow-hidden">
+                    <div class="w-full md:w-2/5 flex-shrink-0">
+                        <img src="./img/api-fatec-3.png" alt="Projeto 3"
+                            class="w-full aspect-video object-contain p-6 bg-main rounded-xl border border-border-light/50">
+                    </div>
+                    <div class="w-full md:w-3/5 flex flex-col justify-center">
+                        <h3 class="text-2xl font-extrabold text-text-main mb-3">Gerenciador de Tarefas GSW</h3>
+                        <div class="mb-5 space-y-3">
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Sobre o
+                                    Projeto</h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Plataforma Kanban unificada que permite o controle eficiente de atividades, usuários
+                                    e times visando otimizar as entregas da empresa parceira.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Minha Atuação
+                                </h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Modelagem de banco NoSQL, integração Kanban, documentação com Swagger e migração
+                                    complexa da arquitetura back-end para microsserviços.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">Java</span>
+                            <span class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">Spring
+                                Boot</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">MongoDB</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <button onclick="openModal('proj3')"
+                                class="px-6 py-2.5 bg-primary text-secondary font-bold rounded-xl hover:bg-primary-hover transition-colors duration-300 shadow-sm">
+                                Ver Detalhes
+                            </button>
+                            <a href="https://github.com/GeneSys-fatec/API-3DSM" target="_blank"
+                                class="px-6 py-2.5 border-2 border-primary text-primary font-bold rounded-xl hover:bg-accent-soft transition-colors duration-300 text-center">
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-16 bg-main reveal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-text-main text-center mb-16 tracking-tight">Minhas Redes</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <a href="https://www.linkedin.com/in/gabrielmedeiros00" target="_blank"
+                    class="flex items-center gap-5 p-6 bg-secondary border border-border-light rounded-2xl shadow-sm hover:shadow-md hover:border-primary hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="flex-shrink-0 bg-accent-soft p-4 rounded-xl text-primary group-hover:bg-primary group-hover:text-secondary transition-colors duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-text-main group-hover:text-primary transition-colors">LinkedIn</h3>
+                        <p class="text-text-secondary font-medium mt-1">gbmedeiros00</p>
+                    </div>
+                </a>
+
+                <a href="https://github.com/gbmedeiros00" target="_blank"
+                    class="flex items-center gap-5 p-6 bg-secondary border border-border-light rounded-2xl shadow-sm hover:shadow-md hover:border-text-main hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="flex-shrink-0 bg-border-light/30 p-4 rounded-xl text-text-main group-hover:bg-text-main group-hover:text-secondary transition-colors duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-text-main group-hover:text-text-main transition-colors">GitHub</h3>
+                        <p class="text-text-secondary font-medium mt-1">gbmedeiros00</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-text-main py-10">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-border-light text-sm font-medium tracking-wide">
+                &copy; 2026 Gabriel Medeiros. Todos os direitos reservados.
+            </p>
+        </div>
     </footer>
+
+    <div id="project-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div id="modal-overlay"
+            class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 cursor-pointer">
+        </div>
+
+        <div id="modal-content"
+            class="relative bg-secondary border border-border-light w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transition-all duration-300 transform scale-95 opacity-0 z-10 flex flex-col">
+
+            <button id="close-modal-btn"
+                class="absolute top-4 right-4 text-text-secondary bg-secondary border border-border-light shadow-sm hover:bg-main hover:text-primary rounded-full p-2 transition-colors z-20">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+
+            <img id="modal-img" src="" alt="Capa do Projeto" class="w-full aspect-video object-contain p-6 bg-main border-b border-border-light">
+
+            <div class="p-8">
+                <h2 id="modal-title" class="text-3xl font-extrabold text-text-main mb-4">Título do Projeto</h2>
+
+                <div class="space-y-6 mb-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-text-main mb-2">Sobre o Projeto</h4>
+                        <p id="modal-about" class="text-text-secondary font-normal leading-relaxed text-lg">Descrição do
+                            projeto</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-text-main mb-2">Minha Atuação</h4>
+                        <p id="modal-role" class="text-text-secondary font-normal leading-relaxed text-lg">Detalhes da
+                            atuação</p>
+                    </div>
+                </div>
+
+                <h4 class="font-extrabold text-text-main mb-3">Tecnologias Utilizadas:</h4>
+                <div id="modal-techs" class="flex flex-wrap gap-2 mb-10"></div>
+
+                <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                    <a id="modal-repo" href="#" target="_blank"
+                        class="flex items-center justify-center gap-2 px-8 py-3 border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-secondary transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                        Ver Repositório
+                    </a>
+                    <a id="modal-demo" href="#" target="_blank"
+                        class="flex items-center justify-center gap-2 px-8 py-3 bg-primary text-secondary font-bold rounded-xl shadow-md hover:bg-primary-hover transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                        </svg>
+                        Ver Vídeo do Projeto
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const projectsData = {
+            proj1: {
+                title: "Desempenho de Vereadores",
+                img: "./img/api-fatec-1.png",
+                about: "Projeto acadêmico que disponibiliza informações sobre o desempenho dos vereadores da cidade de São José dos Campos. O objetivo principal é oferecer aos eleitores dados claros e estruturados que os ajudem a tomar decisões informadas nas eleições municipais.",
+                role: "Atuei ativamente no desenvolvimento de interfaces e página de relatórios. Além disso, fui responsável pela negociação direta para a obtenção de uma API oficial da prefeitura, o que eliminou a instabilidade técnica associada ao uso de web scraping.",
+                techs: ["Figma", "HTML5", "CSS3", "MySQL", "Python", "Flask"],
+                repo: "https://github.com/Draco-Imperium/API_FATEC1",
+                demo: "https://youtu.be/NQjO5y1g220"
+            },
+            proj2: {
+                title: "Dashboard Helpnei",
+                img: "./img/api-fatec-2.jpg",
+                about: "Dashboard de Indicadores desenvolvido para empresas cadastradas e um sistema atrelado para captação de usuários. A ferramenta fornece visibilidade estratégica sobre o impacto da plataforma parceira ao longo do tempo.",
+                role: "Atuei com dupla responsabilidade: Scrum Master e Desenvolvedor. Liderando as cerimônias ágeis, garantindo as entregas do time, e no lado técnico, elaborando os protótipos de alta fidelidade e desenvolvendo a responsividade e componentes gráficos em React.",
+                techs: ["React", "TypeScript", "Node.js", "Sass", "MySQL", "Jira", "Figma"],
+                repo: "https://github.com/GeneSys-fatec/API-2DSM",
+                demo: "https://www.youtube.com/watch?v=0kPp-YthV4Y"
+            },
+            proj3: {
+                title: "Gerenciador de Tarefas GSW",
+                img: "./img/api-fatec-3.png",
+                about: "Gerenciador de tarefas unificado focado em otimizar fluxos de entregas corporativas da empresa parceira. A ferramenta adota uma visão Kanban eficiente para administrar atividades e alinhar times e usuários de maneira dinâmica.",
+                role: "Fui responsável por decisões chave de arquitetura de software e banco de dados. Modelei a criação do banco de dados NoSQL, criei modais essenciais de uso, realizei a integração visual do Kanban e elaborei a documentação com Swagger. Também atuei fortemente na refatoração do back-end para uma arquitetura de microsserviços.",
+                techs: ["Java", "Spring Boot", "React", "TypeScript", "MongoDB", "Swagger", "Jira"],
+                repo: "https://github.com/GeneSys-fatec/API-3DSM",
+                demo: "https://www.youtube.com/watch?v=mlh4uSfiOS8"
+            }
+        };
+
+        const modal = document.getElementById('project-modal');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalContent = document.getElementById('modal-content');
+        const closeBtn = document.getElementById('close-modal-btn');
+
+        function openModal(id) {
+            const data = projectsData[id];
+            if (!data) return;
+
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-about').textContent = data.about;
+            document.getElementById('modal-role').textContent = data.role;
+            document.getElementById('modal-repo').href = data.repo;
+            document.getElementById('modal-demo').href = data.demo;
+
+            const techsContainer = document.getElementById('modal-techs');
+            techsContainer.innerHTML = '';
+            data.techs.forEach(tech => {
+                const span = document.createElement('span');
+                span.className = 'px-4 py-1.5 bg-accent-soft text-primary text-sm font-semibold rounded-full';
+                span.textContent = tech;
+                techsContainer.appendChild(span);
+            });
+
+            modal.classList.remove('hidden');
+
+            setTimeout(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modalOverlay.classList.add('opacity-100');
+
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('opacity-100');
+            modalOverlay.classList.add('opacity-0');
+
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: "0px 0px -50px 0px",
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a, #mobile-menu a');
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const currentId = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+                            if (link.getAttribute('href') === `#${currentId}`) {
+                                link.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-30% 0px -60% 0px" });
+
+            sections.forEach(section => navObserver.observe(section));
+        });
+    </script>
 </body>
 
 </html>
