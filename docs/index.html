@@ -399,6 +399,55 @@
                     </div>
                 </div>
 
+                <div
+                    class="flex flex-col md:flex-row bg-secondary rounded-2xl shadow-md hover:shadow-xl border border-border-light transition-all duration-300 p-6 gap-8 reveal overflow-hidden">
+                    <div class="w-full md:w-2/5 flex-shrink-0">
+                        <img src="./img/api-fatec-4.svg" alt="Projeto 4"
+                            class="w-full aspect-video object-contain p-6 bg-main rounded-xl border border-border-light/50">
+                    </div>
+                    <div class="w-full md:w-3/5 flex flex-col justify-center">
+                        <h3 class="text-2xl font-extrabold text-text-main mb-3">Monitoramento IoT com ESP32</h3>
+                        <div class="mb-5 space-y-3">
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Sobre o
+                                    Projeto</h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Plataforma de monitoramento ambiental baseada em IoT, utilizando estações com microcontroladores ESP32 para leitura e envio de dados climáticos em tempo real.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-text-main uppercase tracking-wider mb-1">Minha Atuação
+                                </h4>
+                                <p class="text-text-secondary text-sm md:text-base leading-relaxed line-clamp-2">
+                                    Atuação no Dev Team (front-end e back-end), com forte ênfase na configuração e integração das estações ESP32 utilizando os sensores DHT22 e TEMPT6000.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">ESP32</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">IoT</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">C/C++</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">React</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">Node.js</span>
+                            <span
+                                class="px-3 py-1 bg-accent-soft text-primary text-sm font-medium rounded-full">TypeScript</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <button onclick="openModal('proj4')"
+                                class="px-6 py-2.5 bg-primary text-secondary font-bold rounded-xl hover:bg-primary-hover transition-colors duration-300 shadow-sm">
+                                Ver Detalhes
+                            </button>
+                            <a href="https://github.com/GeneSys-fatec/API-4DSM" target="_blank"
+                                class="px-6 py-2.5 border-2 border-primary text-primary font-bold rounded-xl hover:bg-accent-soft transition-colors duration-300 text-center">
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -546,6 +595,15 @@
                 techs: ["Java", "Spring Boot", "React", "TypeScript", "MongoDB", "Swagger", "Jira"],
                 repo: "https://github.com/GeneSys-fatec/API-3DSM",
                 demo: "https://www.youtube.com/watch?v=mlh4uSfiOS8"
+            },
+            proj4: {
+                title: "Monitoramento IoT com ESP32",
+                img: "./img/api-fatec-4.svg",
+                about: "Plataforma de monitoramento ambiental baseada em Internet das Coisas (IoT). O projeto utiliza estações equipadas com microcontroladores ESP32 para realizar a leitura, processamento e envio de dados climáticos em tempo real para o sistema web.",
+                role: "Fiz parte do Dev Team atuando no desenvolvimento tanto do front-end quanto do back-end. Além disso, desempenhei um papel fundamental na configuração e programação do hardware das estações, dando grande ênfase ao uso do ESP32 integrado com os sensores DHT22 (temperatura e umidade) e TEMPT6000 (luminosidade).",
+                techs: ["ESP32", "C++", "React", "Node.js", "TypeScript", "IoT", "Sensores"],
+                repo: "https://github.com/GeneSys-fatec/API-4DSM",
+                demo: "https://www.youtube.com/watch?v=kyvMQxyqnBQ"
             }
         };
 
